@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>crypto-short-finder</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div>
+          <p class="eyebrow">System</p>
+          <h1>crypto-short-finder</h1>
+          <p class="subtle">
+            Ranked short ideas for liquid coins, built to keep moving even when external market feeds are unavailable.
+          </p>
+        </div>
+
+        <div class="sidebar-block">
+          <p class="eyebrow">Filters</p>
+          <label>
+            Minimum confidence
+            <input id="confidenceRange" type="range" min="0" max="90" step="5" value="45" />
+            <span id="confidenceValue">45</span>
+          </label>
+          <label>
+            Maximum risk
+            <input id="riskRange" type="range" min="2" max="10" step="1" value="8" />
+            <span id="riskValue">8</span>
+          </label>
+          <button id="refreshButton" class="primary-button" type="button">Refresh scan</button>
+        </div>
+
+        <div class="sidebar-block status-block">
+          <p class="eyebrow">Feed</p>
+          <div class="status-row">
+            <span>Provider</span>
+            <strong id="providerLabel">Loading</strong>
+          </div>
+          <div class="status-row">
+            <span>Last update</span>
+            <strong id="updatedAtLabel">-</strong>
+          </div>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <section class="hero">
+          <div>
+            <p class="eyebrow">Scanner</p>
+            <h2>Find relief bounces inside broader weakness</h2>
+          </div>
+          <p class="hero-copy">
+            The engine scores each market by trend damage, volume pressure, rebound quality, and downside continuation risk.
+          </p>
+        </section>
+
+        <section class="overview" id="overview"></section>
+
+        <section class="content-grid">
+          <section class="table-panel">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Ranked setups</p>
+                <h3>Short candidates</h3>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Pair</th>
+                    <th>Confidence</th>
+                    <th>Thesis</th>
+                    <th>Price</th>
+                    <th>24h</th>
+                    <th>RSI</th>
+                    <th>R:R</th>
+                  </tr>
+                </thead>
+                <tbody id="signalsTable"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="detail-panel" id="detailPanel">
+            <p class="eyebrow">Selected setup</p>
+            <div id="detailContent" class="detail-empty">Select a market to inspect the setup.</div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+  </html>

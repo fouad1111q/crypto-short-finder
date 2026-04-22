@@ -1,0 +1,13 @@
+{
+  "name": "crypto-short-finder",
+  "version": "1.0.0",
+  "description": "A self-hosted web app that ranks crypto short setups.",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
